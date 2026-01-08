@@ -1,18 +1,17 @@
 import ballerina/io;
 
-int value;
-final string name;
-
-function init() returns error? {
-	value = 5;
-	name = "James";
-
-	if value > 3 {
-		// The initialization will fail with this error message.
-		return error("Value should less than 3");
-	}
+// You can have Unicode identifiers.
+function พิมพ์ชื่อ(string ชื่อ) {
+    // Use \u{H} to specify character using Unicode code point in hex.
+   io:println(ชื่\u{E2D});
 }
 
+// Prefix reserved keywords with a single quote.
+string 'from = "contact@ballerina.io";
+
+// Prefix non-identifier character with a \\.
+string first\ name = "Ballerina";
+
 public function main() {
-io:println("Hello, World!");
+    พิมพ์ชื่อ("ආයුබෝවන්");
 }
